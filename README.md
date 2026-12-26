@@ -118,7 +118,7 @@ Files go to `Downloads/chitrasaar`, never outside it, and an existing file is ne
 - Jobs are kept in memory and end when the server stops. If the server process is killed by force, a running download can be left behind.
 - Video sites change often. When links stop working, update yt-dlp first.
 
-Developed and tested on Windows 11.
+Developed and tried on Windows 11. The automated tests also pass on macOS and Linux with Node 22 and 24.
 
 ## Privacy and safety
 
