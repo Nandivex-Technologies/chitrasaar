@@ -84,6 +84,44 @@ Any client that can start a local (stdio) MCP server:
 { "mcpServers": { "chitrasaar": { "command": "npx", "args": ["-y", "chitrasaar"] } } }
 ```
 
+## Update
+
+### The plugin
+
+Claude Code does not update this plugin by itself, and until the marketplace is refreshed it reports the old version as the latest. Run these in a terminal, then restart Claude Code (they need the Claude Code command line, `claude`):
+
+```
+claude plugin marketplace update chitrasaar
+claude plugin update chitrasaar@chitrasaar
+```
+
+To update automatically, run `/plugin` in Claude Code, open the Marketplaces tab, choose `chitrasaar` and turn auto-update on.
+
+### Other MCP clients and the command line
+
+`npx` can keep using a copy it downloaded earlier. Ask for the newest one by name, in your client's configuration (`"args": ["-y", "chitrasaar@latest"]`) or on the command line (`npx chitrasaar@latest doctor`). If you installed it with `npm install -g`, run `npm install -g chitrasaar@latest`.
+
+### yt-dlp and ffmpeg
+
+Video sites change often, so **update yt-dlp first** when a link stops working. The `doctor` tool warns when it is more than 90 days old.
+
+```
+winget upgrade yt-dlp.yt-dlp        # Windows
+brew upgrade yt-dlp ffmpeg          # macOS
+pipx upgrade yt-dlp                 # Linux
+```
+
+Which version you have: ask "run the Chitrasaar doctor" for the programs, or `claude plugin list` for the plugin. Changes in each version are on the [releases page](https://github.com/Nandivex-Technologies/chitrasaar/releases).
+
+## Remove
+
+```
+claude plugin uninstall chitrasaar@chitrasaar
+claude plugin marketplace remove chitrasaar
+```
+
+Saved videos stay in `Downloads/chitrasaar` until you delete them.
+
 ## Command line
 
 ```
@@ -143,5 +181,13 @@ npm test
 ```
 
 No npm dependencies and no build step. Tests make their own videos with ffmpeg and use a stand-in for yt-dlp, so they need no network.
+
+### Releasing a new version
+
+1. Change the version in `package.json`, `.claude-plugin/plugin.json` and `server.json` (two places there). The tests fail if they differ. Installed plugins only update when this number changes.
+2. Merge to `main` and wait for the tests to pass.
+3. `npm publish`
+4. Create the GitHub release `vX.Y.Z` with what changed.
+5. `gh workflow run publish-mcp.yml` to update the MCP Registry.
 
 MIT licence.
