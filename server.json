@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Nandivex-Technologies/chitrasaar",
+  "description": "Video understanding for agents: transcripts, frames and clips from links and local files.",
+  "repository": {
+    "url": "https://github.com/Nandivex-Technologies/chitrasaar",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "chitrasaar",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

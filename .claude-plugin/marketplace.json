@@ -1,0 +1,18 @@
+{
+  "name": "chitrasaar",
+  "description": "Chitrasaar by NandiVex Technologies",
+  "owner": {
+    "name": "NandiVex Technologies"
+  },
+  "plugins": [
+    {
+      "name": "chitrasaar",
+      "source": "./",
+      "author": {
+        "name": "NandiVex Technologies",
+        "url": "https://nandivex.com"
+      },
+      "description": "Video understanding for agents: transcript, pictures, save and cut"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "chitrasaar",
+  "displayName": "NandiVex Chitrasaar",
+  "version": "1.0.0",
+  "description": "Video understanding for agents: transcript with timestamps, pictures from any moment, save and cut, for video links and local files. By NandiVex.",
+  "author": {
+    "name": "NandiVex Technologies",
+    "url": "https://nandivex.com"
+  },
+  "homepage": "https://github.com/Nandivex-Technologies/chitrasaar#readme",
+  "repository": "https://github.com/Nandivex-Technologies/chitrasaar",
+  "license": "MIT",
+  "keywords": ["video", "transcript", "youtube", "captions", "frames", "mcp", "mcp-server", "claude-code-plugin", "ai-agents"],
+  "userConfig": {
+    "output_dir": {
+      "type": "string",
+      "title": "Folder for saved videos",
+      "description": "Full path. Leave empty for Downloads/chitrasaar.",
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "chitrasaar": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.mjs"],
+      "env": {
+        "CHITRASAAR_PLUGIN_OUTPUT_DIR": "${user_config.output_dir}"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "chitrasaar",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "description": "Video understanding for AI agents: an MCP server for transcripts, frames and clips from video links and local files.",
+  "bin": {
+    "chitrasaar": "cli/chitrasaar.mjs"
+  },
+  "exports": "./server/lib.mjs",
+  "files": [
+    "cli",
+    "server",
+    "skills",
+    ".claude-plugin",
+    "server.json",
+    "SECURITY.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nandivex-Technologies/chitrasaar.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "video",
+    "video-understanding",
+    "transcript",
+    "youtube",
+    "yt-dlp",
+    "ffmpeg",
+    "ai-agents",
+    "agent-tools",
+    "claude-code",
+    "claude-code-plugin"
+  ],
+  "license": "MIT",
+  "author": "NandiVex Technologies (https://nandivex.com)",
+  "homepage": "https://github.com/Nandivex-Technologies/chitrasaar#readme",
+  "bugs": "https://github.com/Nandivex-Technologies/chitrasaar/issues",
+  "mcpName": "io.github.Nandivex-Technologies/chitrasaar",
+  "publishConfig": {
+    "access": "public"
+  }
+}
